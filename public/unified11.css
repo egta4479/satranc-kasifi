@@ -1,0 +1,168 @@
+:root{--paper11:white;--tint11:#eeedff;--strong11:#372e95;--piece11:10.5cqw;--size11:16px;--accent11:#5c4cdb}
+html[data-palette=forest]{--bg:#f1f7f2;--ink:#123834;--brand:#136351;--accent11:#126650;--muted:#46665f;--line:#cde0d8;--light:#f4f6d8;--dark:#81ac90;--tint11:#d6f3e5;--strong11:#125648}
+html[data-palette=sand]{--bg:#faf3e4;--ink:#44271c;--brand:#8b4223;--accent11:#8b4223;--muted:#725340;--line:#e5d4b9;--light:#ffebca;--dark:#cc986b;--tint11:#ffe7c7;--strong11:#79351a;--paper11:#fffbf4}
+html[data-palette=night]{color-scheme:dark;--bg:#101524;--ink:#f3f4ff;--brand:#c9c0ff;--muted:#c1c8dd;--paper11:#1e2740;--tint11:#33365e;--strong11:#e1dcff;--line:#424e70;--light:#afbbd4;--dark:#596788}
+html[data-contrast=yes]{--bg:#fff;--ink:#080808;--brand:#111170;--strong11:#080860;--muted:#111;--line:#292940;--paper11:white;--tint11:#eeeefe;--light:#fff;--dark:#6b82a1;--accent11:#171775}
+html[data-palette=night][data-contrast=yes]{--bg:#000;--ink:#fff;--brand:#ffeb72;--strong11:#ffeb72;--muted:#fff;--line:white;--paper11:#080808;--tint11:#171717;--light:#ebebeb;--dark:#616d82}
+html[data-piece=big]{--piece11:11.6cqw}
+html[data-piece=xl]{--piece11:12.35cqw}
+html[data-type=big]{--size11:19px}
+html[data-type=xl]{--size11:22px}
+html,body{font-size:var(--size11);color:var(--ink);background:var(--bg)}
+html[data-type]:not([data-type=normal]) :is(p,a,button:not(.sq),label,small,select,input,textarea,li,summary,td,th,.feedback,.hint-text,.coach6-explain,.tag,.match-item,.item10 strong,.muted,.taskhead,.crumb,.board-caption,.topic-name,.topic-desc,.challenge,.turn-line,.stat span,.level10 small,.score,.meter10 b){font-size:var(--size11)!important;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+html[data-type]:not([data-type=normal]) :is(h2,h3){font-size:1.25rem!important}
+html[data-type]:not([data-type=normal]) #tabs{flex-wrap:wrap}
+html[data-type]:not([data-type=normal]) .item10{flex-wrap:wrap}
+html[data-type]:not([data-type=normal]) :is(.welcome10,.title10,.meter10,.review-row){flex-wrap:wrap}
+html[data-type]:not([data-type=normal]) .hero10>div{max-width:65%}
+html[data-type]:not([data-type=normal]) .hero10:after{background-size:72% auto;background-position:right -40px bottom}
+.board .sq .piece, .coach6-board .board .sq .piece{font-size:var(--piece11)!important;line-height:1}
+.board .sq .piece.black{color:#0d1223;-webkit-text-stroke:1px #fff;paint-order:stroke fill}
+.board .sq .piece.white{color:#fff;-webkit-text-stroke:2.5px #11182b;paint-order:stroke fill}
+html[data-contrast=yes] .board .sq .piece.black{-webkit-text-stroke:2.25px white;color:#000}
+html[data-contrast=yes] .board .sq .piece.white{-webkit-text-stroke:3.6px #000}
+html[data-contrast=yes] .sq:is(.sel,.last,.hint){box-shadow:inset 0 0 0 4px #f60;background:#ffe36b}
+html[data-contrast=yes] :is(.card,.btn,.item10,.box10,.tab,select,input,button:not(.sq)){border:2px solid var(--ink)}
+html[data-contrast=yes] :is(.hero10,.trail11){background:#151249;color:white}
+html[data-contrast=yes] .hero10:after{opacity:.32}
+html[data-contrast=yes] .hero10 p{color:white}
+body header.oldhead11,body>header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px max(4%,calc((100% - 1120px)/2));border:0;border-bottom:1px solid var(--line);background:var(--paper11);color:var(--ink);min-height:80px;max-width:none}
+.oldhead11 .brand{font-size:22px;letter-spacing:-.9px;font-weight:850;text-decoration:none;color:var(--ink)}
+.oldhead11 .logo,body>header .logo{width:44px;height:44px;background:var(--accent11);color:#fff;border-radius:15px;box-shadow:none;flex-shrink:0}
+.oldhead11 .score{color:var(--ink);background:var(--tint11);border:0;padding:9px}
+.oldhead11 .star{color:#df8406}
+.tray11,.links11,.extra11,.legacyTabs{display:flex;align-items:center;gap:9px}
+.links11,.extra11,.legacyTabs{justify-content:center;flex-wrap:wrap}
+.extra11{margin:12px auto 0;padding:0 10px}
+.legacyTabs{margin:0 auto 23px}
+.oldhead11 .links11 a,.extra11 a,.legacyTabs .tab{background:var(--paper11);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:11px 14px;border-radius:13px;border:1px solid var(--line);box-shadow:none}
+.oldhead11 .links11 a{border:none}
+.extra11 a:hover,.oldhead11 .links11 a:hover,.legacyTabs .tab.active{background:var(--tint11);color:var(--strong11)}
+.open11{font-size:19px;cursor:pointer;padding:0 10px;height:44px;min-width:46px;border:1px solid var(--line);color:var(--strong11);background:var(--tint11);border-radius:13px;font-weight:800}
+.access11{max-height:90dvh;width:min(92vw,430px);padding:24px;border:1px solid var(--line);border-radius:24px;background:var(--paper11);color:var(--ink);box-shadow:0 24px 90px #10183655}
+.access11::backdrop{background:#131b3b92;backdrop-filter:blur(5px)}
+.access11 h2{margin:0;font-size:22px}
+.access11 p{margin:10px 0 15px;color:var(--muted)}
+.access11 label{display:grid;gap:5px;margin:12px 0;font-weight:700}
+.access11 select,.access11 button{font:inherit;min-height:44px;padding:9px 14px;background:var(--bg);color:var(--ink);border-radius:12px;border:1px solid var(--line)}
+.access11 button:last-of-type{float:right;background:var(--accent11);color:#fff}
+.example11{display:flex;align-items:center;gap:0;container-type:inline-size}
+.example11 span{width:17%;aspect-ratio:1;display:grid;place-items:center;background:var(--light);font:calc(var(--piece11)*1.35)/1 "DejaVu Sans",serif;color:#090e22}
+.example11 span+span{background:var(--dark);color:white;-webkit-text-stroke:1px #131622}
+.example11 strong{margin-left:14px}
+:is(.app,.container) :is(.coach,.helper,.board-card,.sidebar,.training-bar,.card,.item10,.box10,.stat,.step-panel){border-radius:20px;background:var(--paper11);border:1px solid var(--line);box-shadow:0 5px 18px #18215a08;color:var(--ink)}
+.app .board-frame,.board-shell{background:#292957;border-color:#292957;box-shadow:0 5px 0 #171744;border-radius:17px}
+.app :is(.primary,.training-btn.active,.topic.active,.step.active),.btn.primary,.legacyTabs .tab.active{background:var(--accent11);color:white;border-color:var(--accent11);border-radius:13px;box-shadow:none}
+.app :is(.secondary,.training-btn,.board-action,.topic,.step,.resume),.btn:not(.primary),.answer,.tab,.voice8 button,input,select,textarea{background:var(--paper11);border:1px solid var(--line);color:var(--ink);border-radius:12px;box-shadow:none}
+.app :is(.topic.active,.topic.selected,.step.active),.btn:not(.primary):hover,.answer:hover,.app :is(.secondary,.training-btn,.board-action,.topic,.step,.resume):hover{background:var(--tint11);color:var(--strong11)}
+body #tabs a{color:var(--muted)}
+body #tabs a[aria-current],body #tabs a:hover,.level10>a,.days10 .now i,.app :is(.progress-card,.coach-symbol,.topic-icon,.coach-label,.pill,.turn,.hint-text),.coach6-explain,.tag,.feedback:not(.bad,.good),.app .match-feedback{background:var(--tint11);color:var(--strong11)}
+body .app :is(.topic-name,.progress-note,.turn-status,.hint-text,.progress-top,.training-bar,.match-tools,.setting label,.coach-label,.feedback,.taskhead h1),.app .topic .topic-name{color:var(--ink)}
+.meter10 strong,body #tabs,.box10,.item10,.card{background:var(--paper11)}
+.meter10 strong{color:var(--ink)}
+body[data-page=home] #tabs{background:var(--paper11)}
+html[data-palette=night] :is(.feedback,.bad,.good,.review-row,.coach6-branch,.coach6-results>div,.coach6-scroll,.coach6-move-log,.coach6-stage,.history,.match-item,.move,.turn,.coach,.training-bar,.settings,.status,.licence,.coach6-filters,.step-range,.step,.topic,.nav,.field,.mast-grid>*,.progress-card,.stat,.coach6-summary>*,.coach-hero,.table td,.table th,.challenge,.moves,.board-action,.hint-text,.match-feedback,.answer,.coach6-explain,.coach6-results,.level10,.coach6-locked,.scroll,.setting,.coach6-progress,.chart,.badge8,.quick7,.match-tools,.item10 b,.meter10 b){background:var(--paper11)!important;color:var(--ink)!important}
+html[data-palette=night] :is(.muted,.small,.topic-desc,.progress-note,.licence a,.coach6-link,.match-item,.app .feedback,.app .hint-text,.app .turn-status,.app .coach-label,.app .topic-name,.app .progress-top,.app .taskhead h1,.app .pill,.app .topic-icon,.app .coach-symbol,.app .setting label,.app .history,.app .training-bar,.app .training-bar strong,.app .training-bar small,.app .challenge,.app .coach,.app .coach h2,.app .coach p,.app .coach h3){color:var(--muted)!important}
+html[data-palette=night] :is(.good,.feedback.good){border-left:5px solid #66dfb4}
+html[data-palette=night] :is(.bad,.feedback.bad){border-left:5px solid #ff8e88}
+html[data-palette=night] .days10 i{color:white}
+.trail11{display:flex;align-items:center;gap:17px;padding:20px 26px;grid-column:1/-1;border-radius:22px;color:white;text-decoration:none;background:linear-gradient(115deg,#15396c,#27568d 52%,#138883);box-shadow:0 5px 12px #15396c1f}
+.trail11 span{font-size:39px}
+.trail11 p,.trail11 h3{margin:0;color:white}
+.trail11 b{margin-left:auto}
+.isles11{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:20px;margin-top:24px}
+.sea11{position:relative;border-radius:26px;background:radial-gradient(ellipse at 9% 50%,#fff7 1%,transparent 35%),repeating-radial-gradient(ellipse at 95% 92%,transparent 0 16px,#ffffff24 17px 18px,transparent 19px 30px),linear-gradient(140deg,#84ede0,#67bdec 68%,#5495db);overflow:hidden;min-height:490px;border:5px solid var(--paper11);box-shadow:0 4px 22px #13296a13}
+.sea11>svg{position:absolute;inset:0;width:100%;height:100%}
+.compass11{position:absolute;right:5%;top:5%;font-size:52px;color:#2c618d}
+.isle11{position:absolute;transform:translate(-50%,-50%);background:none;border:0;display:grid;justify-items:center;padding:0;gap:7px;color:#152a54;opacity:1!important;max-width:31%;width:170px}
+.isle11 span{font-size:33px;width:78px;height:50px;line-height:40px;border-radius:58% 42% 56% 45%;background:#92d983;box-shadow:0 5px #579761,0 10px #ffdc8e,0 13px #cd8853,0 18px #147bb252}
+.isle11 b{z-index:1;background:#fffffff2;border-radius:14px;padding:6px 10px;font-size:14px;line-height:1.15}
+.isle11:disabled span{filter:saturate(.38)}
+.isle11.chosen span{outline:4px solid #fff383;outline-offset:4px}
+.isle11.chosen b{background:#ffe475}
+.isle11:not(:disabled):hover{transform:translate(-50%,-53%)}
+.mission11{align-self:start;display:grid;gap:13px}
+.mission11 :is(p,h2,h3){margin:0}
+.mission11 .tag{justify-self:start}
+#view>.card{margin:16px 0}
+#view>.card>.card{margin:12px 0}
+[data-page=home] .dash10 .trail11{grid-row:2}
+[data-page=home] .dash10 .list10,[data-page=home] .dash10 .level10{grid-row:3}
+@media(max-width:1050px){
+ body>header,.oldhead11{flex-wrap:wrap}
+ .oldhead11 .links11{order:4;width:100%;gap:3px}
+ .oldhead11 .links11 a{padding:8px}
+}
+@media(max-width:850px){
+ .isles11{grid-template-columns:1fr}
+ .sea11{min-height:435px}
+ [data-page=home] .dash10 .goal10{grid-row:4}
+ [data-page=home] .dash10 .level10{grid-row:5}
+ body header.oldhead11,body>header{padding:11px 4%;gap:9px}
+ .oldhead11 .brand{font-size:19px}
+ .oldhead11 .logo{width:37px;height:37px}
+ .oldhead11 .score{font-size:13px;padding:5px}
+ html[data-type]:not([data-type=normal]) #tabs a{font-size:16px!important;max-width:19%;padding:6px 0}
+ html[data-type]:not([data-type=normal]) #tabs{flex-wrap:nowrap}
+ html[data-type]:not([data-type=normal]) .grid10{grid-template-columns:1fr}
+ .oldhead11 .links11 a{font-size:14px;padding:6px}
+ .trail11{flex-wrap:wrap;gap:10px;padding:14px 17px}
+ .trail11 b{font-size:14px}
+ .isle11 span{width:57px;height:41px;font-size:26px}
+ .isle11 b{font-size:12px;padding:5px}
+ .extra11 a{font-size:14px}
+}
+@media(max-width:510px){
+ .avatar10{display:none}
+ .oldhead11 .score{order:5;margin:auto}
+ .sea11{min-height:478px}
+ .isle11 b{font-size:11px}
+ .oldhead11 .links11{justify-content:space-between}
+ .oldhead11 .links11 a{padding:5px 2px}
+ .compass11{font-size:36px}
+ .tray11{margin-left:auto}
+ html[data-type]:not([data-type=normal]) .hero10:after{opacity:.35}
+ html[data-type]:not([data-type=normal]) .days10 i{width:27px;height:27px}
+}
+@media print{.tray11,.oldhead11,.extra11,.legacyTabs{display:none!important}}
+body .container :is(.hero,.mast-hero,.coach-hero){background:linear-gradient(122deg,#342d91,#5746c3);border:1px solid var(--line);border-radius:23px;box-shadow:none;color:#fff}
+body .container :is(.hero,.mast-hero,.coach-hero) :is(h1,h2,p,small,.muted,span,.tag){color:white!important;background:transparent}
+body .container :is(.hero,.mast-hero,.coach-hero) .btn{background:white;color:#2e286b;border-color:white}
+body .container :is(.hero,.mast-hero,.coach-hero) .btn.primary{background:#ffda66;color:#282045;border-color:#ffda66}
+body .container :is(.module,.mast-card,.mast-list button,.learn-item,.mast-filters input,.mast-filters select,.palette button,.clockpair strong,.assessment,.lesson-note,.turn-chip,.review-link,.field input,.field textarea,.field select,.analysis-graph,.move,.today7,.pill,.btn.strong,.won8),body .app :is(.chapter-wrap select,.step-range select,.mobile-level-wrap select,.setting select,.promotion-panel,.promotion-panel button,.nav-bottom button,.topic-icon,.training-btn span){background:var(--paper11);color:var(--ink);border-color:var(--line);box-shadow:none}
+body .container :is(.module,.mast-card){border-radius:20px;box-shadow:0 6px 20px #23215909}
+body .container :is(.module .mark,.learn-item.active,.mast-list button.active,.palette button.active,.clockpair strong.active,.analysis-table tr.active,.today7,.turn-chip,.lesson-note,.review-link,.assessment,.won8),body .app :is(.topic.active .topic-icon,.step.done:not(.active),.training-btn span,.clocks .active){color:var(--strong11);background:var(--tint11);border-color:var(--brand)}
+body .app :is(.chapter-wrap label,.step-range,.crumb,.topic-count,.nav-header,.nav-header span,.training-bar strong,.training-bar span,.topic.active .topic-name,.topic.active .topic-desc,.challenge,.feedback,.setting,.game-heading,.game-heading p,.history,.progress-top,.progress-note,.turn-status,.coach h2,.helper h3,.match-feedback,.coach-label){color:var(--ink)}
+body .app :is(.training-btn.active,.primary,.step.active){color:white;background:var(--accent11);border-color:var(--accent11)}
+html[data-palette=night] body :is(select,select option,textarea,input:not([type=checkbox]),.step-range select,.chapter-wrap select,.mast-list button,.palette button,.move,.learn-item,.field select,.analysis-graph,.clocks,.promotion-panel,.promotion-panel button,.mast-card,.module,.small,.tag,.clockpair strong,.answer,.step,.helper,.app .nav,.app .training-btn span){background-color:var(--paper11)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-palette=night] body :is(.hero,.mast-hero,.coach-hero){background:#1a2042!important;color:white!important}
+html[data-palette=night] body .app :is(.step.active,.step.done,.topic.active,.feedback.reveal),html[data-palette=night] body :is(.mast-list button.active,.learn-item.active,.answer.correct){box-shadow:inset 0 0 0 3px var(--brand)}
+html[data-palette=night] body :is(.answer.wrong,.feedback.bad){box-shadow:inset 0 0 0 2px #ff8888}
+html[data-palette=night] body :is(.sq.light,.sq.dark) :is(.rank,.file){color:#0a1021;background:#fffa;line-height:1.1}
+body .app .step-panel{padding:8px;border-radius:13px}
+body .app .step-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(33px,1fr));gap:5px}
+body .app .step-nav .step{width:100%;padding:0;min-width:0}
+html[data-type]:not([data-type=normal]) body .app .step-nav{grid-template-columns:repeat(auto-fit,minmax(43px,1fr))}
+html[data-type]:not([data-type=normal]) body .app .step-nav .step{height:43px}
+html[data-type]:not([data-type=normal]) body .app :is(.step-range,.taskhead,.training-bar,.setting,.game-heading){flex-wrap:wrap;min-width:0}
+html[data-type]:not([data-type=normal]) body .app :is(.chapter-wrap select,.step-range select,.setting select){width:100%;max-width:100%;padding:7px;height:auto}
+body header .links11 a:hover,body .extra11 a:hover{color:var(--strong11);background:var(--tint11)}
+body .board .sq .piece{background:transparent}
+body .app .board-card{padding:11px}
+html[data-palette=night] .days10 .now i{box-shadow:inset 0 0 0 2px var(--brand);color:var(--ink)}
+html[data-palette=night] .days10 .hit i{color:#153421}
+html[data-palette=night] .isle11 b{color:#172c4a}
+html[data-palette=night] .app .turn-dot{border:2px solid white}
+html[data-type]:not([data-type=normal]) .isle11{font-size:16px!important}
+html[data-type]:not([data-type=normal]) .isle11 b{font-size:15px}
+@media(max-width:570px){
+ html[data-type]:not([data-type=normal]) .isle11 b{font-size:13px}
+ html[data-type]:not([data-type=normal]) .sea11{min-height:560px}
+ body .container :is(.hero,.mast-hero,.coach-hero){padding:16px}
+ .oldhead11 .links11{width:100%;gap:5px}
+ .legacyTabs{gap:5px}
+ .legacyTabs .tab,.extra11 a{padding:9px;font-size:14px}
+}
+.starred11:not(:empty){max-height:360px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.starred11 .row{margin:8px 0}
+.starred11 .row button:first-child{flex:1;text-align:left;white-space:normal}

@@ -1,0 +1,11 @@
+(function(root){
+const C=root.Chess;
+function fen(b,side,full=1){const rows=[];for(let y=0;y<8;y++){let r='',n=0;for(let x=0;x<8;x++){const p=b[y*8+x];if(!p)n++;else{if(n){r+=n;n=0}r+=p}}if(n)r+=n;rows.push(r)}return rows.join('/')+' '+side+' '+(b.castle||'-')+' '+(b.ep>=0?C.coord(b.ep):'-')+' '+(b.half||0)+' '+full}
+class StockfishClient {
+ constructor(){this.worker=new Worker('vendor/stockfish/stockfish-17.1-lite-single-03e3232.js');this.pending=null;this.ready=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Motor zaman aşımı')),12000);this.worker.onerror=e=>{clearTimeout(timer);reject(new Error('Stockfish yüklenemedi'));if(this.pending)this.pending.reject(new Error('Motor hatası'))};this.worker.onmessage=e=>{for(const line of String(e.data).split(/\r?\n/)){if(line==='uciok'){this.worker.postMessage('setoption name Hash value 16');this.worker.postMessage('isready')}if(line==='readyok'){clearTimeout(timer);resolve()}this.handle(line)}};this.worker.postMessage('uci')})}
+ handle(line){const p=this.pending;if(!p)return;if(line.startsWith('info ')){const score=line.match(/score (cp|mate) (-?\d+)/),pv=line.match(/\bpv (.+)/),d=line.match(/\bdepth (\d+)/);if(score&&pv){p.info={kind:score[1],score:Number(score[2]),pv:pv[1].trim().split(/\s+/),depth:Number(d?.[1]||0)}}}else if(line.startsWith('bestmove ')){const move=line.split(/\s+/)[1];clearTimeout(p.timer);this.pending=null;p.resolve({move:move==='(none)'||move==='0000'?null:move,...p.info})}}
+ async evaluate(fen,{ms=280,skill=20,searchmoves=null}={}){await this.ready;if(this.pending)throw new Error('Motor meşgul');return new Promise((resolve,reject)=>{const p={resolve,reject,info:{kind:'cp',score:0,pv:[],depth:0}};p.timer=setTimeout(()=>{if(this.pending===p){this.pending=null;this.worker.terminate();reject(new Error('Motor yanıt vermedi'))}},Math.max(15000,ms+10000));this.pending=p;this.worker.postMessage('setoption name Skill Level value '+Math.max(0,Math.min(20,skill)));this.worker.postMessage('position fen '+fen);this.worker.postMessage('go movetime '+Math.max(60,ms)+(searchmoves?' searchmoves '+searchmoves:''))})}
+ close(){if(this.pending){clearTimeout(this.pending.timer);this.pending.reject(new Error('Analiz durduruldu'));this.pending=null}this.worker.terminate()}
+}
+root.StockfishClient=StockfishClient;root.chessFen=fen;
+})(window);

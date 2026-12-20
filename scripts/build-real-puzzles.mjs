@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import {Chess} from '../public/vendor/chessjs/chess.mjs';
+const file=process.argv[2]||'/tmp/lichess-real-sample.csv';
+const lines=fs.readFileSync(file,'utf8').trim().split(/\r?\n/).slice(1);
+const bands=[[],[],[],[],[],[]],thresholds=[1000,1300,1600,1900,2200];
+const tagsGroup=themes=>themes.includes('defensiveMove')?'defense':themes.includes('quietMove')||themes.includes('intermezzo')?'quiet':themes.includes('fork')||themes.includes('pin')||themes.includes('skewer')||themes.includes('discoveredAttack')||themes.includes('deflection')?'tactic':themes.includes('mate')?'mate':themes.includes('endgame')?'endgame':themes.includes('kingsideAttack')||themes.includes('queensideAttack')||themes.includes('sacrifice')?'attack':'mixed';
+function hash(s){let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0}
+for(const row of lines){const a=row.split(',');if(a.length!==11)continue;const [id,fen,moves,r,rd,pop,plays,tag,url,opening]=a,rate=Number(r),themes=tag.split(' ');if(Number(pop)<80||Number(plays)<50||Number(rd)>110||!/^https:\/\/lichess\.org\//.test(url))continue;const band=thresholds.filter(x=>rate>=x).length;bands[band].push({id,fen,moves:moves.split(' '),r:rate,themes,url,opening,group:tagsGroup(themes),band,h:hash(id+'-6')})}
+const seen=new Set(),ids=new Set(),real=[];
+function validate(p){try{const g=new Chess(p.fen),apply=u=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});const first=p.moves[0];apply(first);const fen=g.fen(),key=fen.split(' ').slice(0,4).join(' ');if(seen.has(key)||ids.has(p.id)||p.moves.length<2||p.moves.length%2!==0)return null;for(const u of p.moves.slice(1))apply(u);if(p.themes.includes('mate')&&!g.isCheckmate())return null;seen.add(key);ids.add(p.id);return {id:p.id,fen,last:first,line:p.moves.slice(1),rating:p.r,themes:p.themes,group:p.group,band:p.band,url:p.url,opening:p.opening}}catch{return null}}
+for(const [band,rows] of bands.entries()){const chosen=[],done=new Set();rows.sort((a,b)=>a.h-b.h);function take(p){if(done.has(p.id))return;done.add(p.id);if(chosen.length>=1000)return;const x=validate(p);if(x)chosen.push(x)}for(const p of rows.filter(p=>p.themes.includes('masterVsMaster')).slice(0,40))take(p);for(const p of rows.filter(p=>p.themes.includes('master')).slice(0,120))take(p);
+const groups=['mate','tactic','defense','quiet','endgame','attack','mixed'].map(k=>rows.filter(r=>r.group===k));let i=0;while(chosen.length<1000&&groups.some(g=>g.length>i)){for(const group of groups)if(group[i])take(group[i]);i++}if(chosen.length<1000)for(const p of rows)take(p);
+chosen.sort((a,b)=>hash(a.id+'-exam')-hash(b.id+'-exam'));for(const [i,x] of chosen.entries())real.push({...x,exam:i<100});console.log('Band',band,'valid',chosen.length,'master',chosen.filter(p=>p.themes.includes('master')).length)}
+if(real.length!==6000)throw Error('Unexpected amount '+real.length);
+fs.writeFileSync('public/real-puzzles.mjs','// Selected from Lichess public-domain puzzle database, CC0. All listed moves replayed via chess.js.\nexport const realPuzzles='+JSON.stringify(real)+';\n');
+console.log('Total',real.length,'unique',seen.size,'exam',real.filter(p=>p.exam).length,'master',real.filter(p=>p.themes.includes('master')).length)

@@ -7,10 +7,11 @@ Satranç öğrenimi için Türkçe, etkileşimli eğitim uygulaması. Bu depo, k
 Node.js 24 kurulu olmalıdır.
 
 ```bash
+node scripts/restore-v19-assets.mjs
 node scripts/standalone18.mjs
 ```
 
-Tarayıcıda http://127.0.0.1:8181 adresini açın. Bu yerel kullanım için npm kurulumu gerekmez. Ayrıntılar ve aileye özel sunucu ayarları: [CALISTIR.md](CALISTIR.md).
+Tarayıcıda http://127.0.0.1:8181 adresini açın. İlk komut çevrimdışı Türkçe sesleri, satranç motorunu ve görselleri depodaki paketlerden doğrulayarak açar; dışarıdan indirme yapmaz. Bu yerel kullanım için npm kurulumu gerekmez. Ayrıntılar ve aileye özel sunucu ayarları: [CALISTIR.md](CALISTIR.md).
 
 ## Kontrol
 
